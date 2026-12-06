@@ -3,6 +3,7 @@ requires 'Future';
 requires 'HTTP::Request';
 requires 'IO::Async::Notifier';
 requires 'Net::Async::HTTP';
+requires 'parent';
 requires 'URI';
 requires 'WWW::Forgejo', '0.002';
 

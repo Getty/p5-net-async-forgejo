@@ -1,5 +1,6 @@
 {{$NEXT}}
 
+  - Requires parent, which the modules use; perl ships it from 5.10.1 on.
   - Async Forgejo client on IO::Async and Net::Async::HTTP, a thin transport
     layer over WWW::Forgejo (request building, auth, JSON and errors);
     requires WWW::Forgejo 0.002
