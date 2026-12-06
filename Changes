@@ -2,7 +2,7 @@
 
   - Async Forgejo client on IO::Async and Net::Async::HTTP, a thin transport
     layer over WWW::Forgejo (request building, auth, JSON and errors);
-    released in lockstep with WWW::Forgejo 0.001
+    requires WWW::Forgejo 0.002
   - Future-based verbs get/post/put/patch/delete/check taking the WWW::Forgejo
     options params, upload (multipart) and raw; delete accepts a body
   - check() takes its verdict from the sync client, so both clients answer
