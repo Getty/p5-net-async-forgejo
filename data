@@ -1,0 +1,31 @@
+---
+class: standard
+completed: 2026-12-06T19:33:54Z
+created: 2026-12-06T19:28:34Z
+id: 12
+priority: high
+started: 2026-12-06T19:28:54Z
+status: done
+tags:
+- test
+- smoke
+title: Tests need IO::Async::SSL, which is only recommended
+updated: 2026-12-06T19:33:54Z
+---
+
+A smoker that installs only the requires (no recommends) fails four tests on perl 5.40:
+
+t/04-headers-bridge.t, t/05-async-pagination.t, t/06-transport-body.t, t/07-verbs.t
+
+They build the client with url => "https://src.ci"; the up-front https check (_ssl_problem) then dies with "https needs IO::Async::SSL, which did not load". With --recommends all pass. The cpanfile keeps IO::Async::SSL as recommends on purpose (plain-http instances do not need it).
+
+Done when:
+- the offline tests pass without IO::Async::SSL installed (smoke without recommends), and still cover the https path where IO::Async::SSL is present (skip only that part when it is missing, or use an http URL where TLS is not what the test is about);
+- the tests no longer put ../p5-www-forgejo/lib on @INC (a path outside the dist; WWW::Forgejo comes from the declared requires);
+- a Changes line, phrased positively, without card number.
+
+Tests 04-07 use http://src.ci; new https subtest in t/07 skips without IO::Async::SSL; all use lib ../p5-www-forgejo/lib removed from t/*.t; Changes line added. Verified with BlockSSL @INC hook: before 4 files red (https needs IO::Async::SSL...), after prove -r 63 tests green; with SSL prove -lr 63 green. Also found: t/08-config.t subtest title still says 'karr #9' (card ref in test name, not touched).
+
+Committed as 79d1c4b on branch ct-1206p
+
+2026-12-06 19:33 Merged 79d1c4b to main (hub), Changes wording in d72a5e5.
