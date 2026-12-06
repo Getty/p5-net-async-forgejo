@@ -6,7 +6,6 @@ use Test::More;
 binmode Test::More->builder->$_, ':encoding(UTF-8)'
     for qw( output failure_output todo_output );
 use lib 'lib';
-use lib '../p5-www-forgejo/lib';
 
 use Encode qw(encode);
 use Future;
@@ -37,7 +36,7 @@ package main;
 
 sub fake_api {
     my ($status, $headers, $body) = @_;
-    my $api  = Net::Async::Forgejo::API->new(url => 'https://src.ci', token => 't');
+    my $api  = Net::Async::Forgejo::API->new(url => 'http://src.ci', token => 't');
     my $http = FakeHTTP->new(responder => sub {
         HTTP::Response->new($status, 'X', $headers, $body);
     });
@@ -178,7 +177,7 @@ subtest 'check asks the sync client for the verdict' => sub {
     }
 
     my ($api) = fake_api(204, [], '');
-    my $client = Test::CheckClient->new(url => 'https://src.ci', token => 't');
+    my $client = Test::CheckClient->new(url => 'http://src.ci', token => 't');
     $client->{calls} = [];
     $api->{_forgejo} = $client;
 
@@ -208,6 +207,16 @@ subtest 'API errors fail the Future with "Forgejo API error: ..."' => sub {
         like(scalar $f->failure, qr/\AForgejo API error: invalid input/,
             "$verb: message from the JSON error body");
     }
+};
+
+subtest 'https URL goes through the transport when IO::Async::SSL is present' => sub {
+    plan skip_all => 'IO::Async::SSL not installed' unless eval { require IO::Async::SSL; 1 };
+    my ($api, $http) = json_api();
+    $api->{url} = 'https://src.ci';
+    my $f = $api->get('/x');
+    $f->await;
+    ok($f->is_done, 'https request not rejected up front');
+    like($http->{requests}[0]->uri, qr{\Ahttps://src\.ci/api/v1/x}, 'request goes to the https URL');
 };
 
 done_testing;

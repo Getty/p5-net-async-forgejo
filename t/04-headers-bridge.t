@@ -3,7 +3,6 @@ use strict;
 use warnings;
 use Test::More;
 use lib 'lib';
-use lib '../p5-www-forgejo/lib';
 
 use Future;
 use HTTP::Response;
@@ -32,7 +31,7 @@ package FakeHTTP {
 package main;
 
 my $api = Net::Async::Forgejo::API->new(
-    url   => 'https://src.ci',
+    url   => 'http://src.ci',
     token => 'test-token',
 );
 

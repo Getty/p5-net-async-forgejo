@@ -3,7 +3,6 @@ use strict;
 use warnings;
 use Test::More;
 use lib 'lib';
-use lib '../p5-www-forgejo/lib';
 
 use IO::Async::Loop;
 use Net::Async::HTTP;

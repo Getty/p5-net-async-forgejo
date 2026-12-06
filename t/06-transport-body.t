@@ -6,7 +6,6 @@ use Test::More;
 binmode Test::More->builder->$_, ':encoding(UTF-8)'
     for qw( output failure_output todo_output );
 use lib 'lib';
-use lib '../p5-www-forgejo/lib';
 
 use Encode qw(encode);
 use Future;
@@ -34,7 +33,7 @@ package main;
 
 sub api_returning {
     my ($resp) = @_;
-    my $api = Net::Async::Forgejo::API->new(url => 'https://src.ci', token => 't');
+    my $api = Net::Async::Forgejo::API->new(url => 'http://src.ci', token => 't');
     $api->{_http} = FakeHTTP->new(responder => sub { $resp });
     return $api;
 }

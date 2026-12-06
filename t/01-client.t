@@ -3,7 +3,6 @@ use strict;
 use warnings;
 use Test::More;
 use lib 'lib';
-use lib '../p5-www-forgejo/lib';
 use Net::Async::Forgejo::API;
 
 subtest 'construction' => sub {

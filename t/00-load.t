@@ -3,7 +3,6 @@ use strict;
 use warnings;
 
 use lib 'lib';
-use lib '../p5-www-forgejo/lib';
 
 use Test::More;
 

@@ -3,7 +3,6 @@ use strict;
 use warnings;
 use Test::More;
 use lib 'lib';
-use lib '../p5-www-forgejo/lib';
 
 use Future;
 use HTTP::Response;
@@ -40,7 +39,7 @@ sub page_response {
 }
 
 sub new_api {
-    Net::Async::Forgejo::API->new(url => 'https://src.ci', token => 't');
+    Net::Async::Forgejo::API->new(url => 'http://src.ci', token => 't');
 }
 
 # Record the page/limit of every request so offset alignment can be asserted.
